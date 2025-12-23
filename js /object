@@ -1,0 +1,40 @@
+const user = { name: "Somu", age: 22 };
+const json = JSON.stringify(user);
+console.log(json); 
+
+const jsonStr = '{"name":"Somu","age":22}';
+const obj = JSON.parse(jsonStr);
+console.log(obj.name); 
+
+const person = {};
+
+Object.defineProperty(person, "name", {
+  value: "Somu",
+  writable: false,    // cannoit rewrte it 
+  enumerable: true,   // shows in loop
+  configurable: false // can be changed or deleted 
+});
+
+console.log(person.name); 
+person.name = "Aman";    
+console.log(person.name); 
+
+
+const target = { a: 1 };
+const source = { b: 2, c: 3 };
+
+Object.assign(target, source);
+
+console.log(target); 
+
+
+
+const person = {
+  greet() {
+    console.log("Hello!");
+  }
+};
+
+const student = Object.create(person); // student inherits from person
+
+student.greet(); // "Hello!"

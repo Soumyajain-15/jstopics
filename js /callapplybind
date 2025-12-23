@@ -1,0 +1,60 @@
+const person = {
+  name: "Somu",
+  greet() {
+    console.log("Hello, " + this.name);
+  }
+};
+const greetFn = person.greet;
+greetFn(); 
+
+
+// using the call method 
+function greet(greeting) {
+  console.log(greeting + ", " + this.name);
+}
+
+const user = { name: "Somu" };
+
+greet.call(user, "Hello"); 
+greet.call("Hello",user); 
+
+//apply method 
+function introduce(city, country) {
+  console.log(`${this.surname} from ${city}, ${country}`);
+}
+
+const persons = { name: "Aman",surname:"verma" };
+
+introduce.apply(persons, ["Delhi", "India"]); 
+//introduce.apply(persons, "Delhi", "India"); 
+// Aman from Delhi, India
+
+//bind fn 
+function greet() {
+  console.log("Hi, " + this.name);
+}
+
+const users = { name: "Somu" };
+
+const boundGreet = greet.bind(users);
+boundGreet(); 
+
+//method borrow 
+const student = {
+  name: "Somu",
+  introduce() {
+    console.log(`Hi, I ${this.name}`);
+  }
+};
+
+const teacher = { name: "Aman" };
+
+student.introduce.call(teacher); 
+
+function multiply(a, b) {
+  return a * b;
+}
+
+const double = multiply.bind(null, 2);
+console.log(double(5)); 
+

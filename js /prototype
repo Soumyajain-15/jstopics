@@ -1,0 +1,50 @@
+const person = {
+  greet() {
+    console.log("Hello!");
+  }
+};
+
+const student = Object.create(person); // student inherits from person
+student.name = "Somu";
+student.greet(); // "Hello!"
+console.log(student.__proto__);
+console.log(person.__proto__);
+function Person(name) {
+  this.name = name;
+}
+
+Person.prototype.sayHello = function() {
+  console.log("Hi, Im " + this.name);
+};
+
+const user = new Person("Somu");
+user.sayHello(); // "Hi, I’m Somu"
+
+user.__proto__ === Person.prototype; // true
+Person.prototype.__proto__ === Object.prototype; // true
+
+
+
+
+
+
+
+function Person(name) {
+  this.name = name;
+}
+
+Person.prototype.sayHello = function() {
+  console.log("Hello, " + this.name);
+};
+
+function Student(name, grade) {
+  Person.call(this, name); // inherit properties
+  this.grade = grade;
+}
+
+// inherit methods
+Student.prototype = Object.create(Person.prototype);
+Student.prototype.constructor = Student;
+
+const s1 = new Student("Somu", "A");
+s1.sayHello(); // "Hello, Somu"

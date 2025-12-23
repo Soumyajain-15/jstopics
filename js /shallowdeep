@@ -1,0 +1,125 @@
+// shallow copy
+let user1 = {
+  name: "Somu",
+  address: {
+    city: "Delhi",
+    pin: 110001
+  }
+};
+
+// Shallow copy
+let user2 = { ...user1 };  // or Object.assign({}, user1)
+
+// Change in nested object
+user2.address.city = "Mumbai";
+
+console.log(user1.address.city); // "Mumbai" changed!
+
+//deep copy
+let user3 = {
+  name: "Somu",
+  address: {
+    city: "Delhi",
+    pin: 110001
+  }
+};
+
+// Deep copy
+let user4 = structuredClone(user1);
+
+user4.address.city = "Mumbai";
+
+console.log(user3.address.city); // "Delhi" unchanged
+
+
+
+// closures 
+function makeCounter() {
+    let count = 0; // private variable
+
+    return function() { // inner function forms closure
+        count++;
+        return count;
+    };
+}
+
+const counter = makeCounter(); // outer function executed
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3
+
+function createBankAccount() {
+    let balance = 0; // private
+
+    return {
+        deposit(amount) { balance += amount; },
+        getBalance() { return balance; }
+    };
+}
+
+const account = createBankAccount();
+account.deposit(100);
+console.log(account.getBalance()); // 100
+console.log(account.balance); // undefined  (private)
+
+
+
+function memoize(fn) {
+    const cache = {}; // closed over by inner function
+
+    return function(x) {
+        if (cache[x] !== undefined) return cache[x];
+        return (cache[x] = fn(x));
+    };
+}
+
+const square = memoize(n => n * n);
+
+console.log(square(5)); // 25 (computed)
+console.log(square(5)); // 25 (cached)
+
+
+
+//this keyword
+const person = {
+  name: "Somu",
+  age:20,
+  greet() {
+    console.log("Hello, " + this.name + "the age is "+this.age);
+  }
+};
+
+person.greet(); // "Hello, Somu"
+
+// using constuctor
+function Person(name) {
+    this.name = name;
+}
+
+const user = new Person("Somu");
+console.log(user.name); // "Somu"
+// this keyword using an arrow fn 
+const persons = {
+    name: "Somu",
+    greet: () => {
+        console.log("Hi, " + this.name);
+    }
+};
+
+persons.greet(); // "Hi, undefined" 
+// this using regular  fn 
+const personss = {
+    name: "Somu",
+    greet() {
+        console.log("Hi, " + this.name);
+    }
+};
+personss.greet();
+function show() {
+    console.log(this);
+}
+show(); // 
+
+personss.greet(); // "Hi, Somu" 
+// show an empty object
+console.log(this);
